@@ -1,3 +1,6 @@
+[env]
+AGENT_NOTIFY_SCRIPT = "{{config_root}}/agent-play-notify.sh"
+
 [tools]
 jq = "1.8.2"
 lychee = "0.24.2"

@@ -39,7 +39,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/rishikawa/ghq/github.com/stoneream/toolbox/codex-play-notify.sh"
+            "command": "NOTIFY_SCRIPT_PATH"
           }
         ]
       }
@@ -50,7 +50,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/rishikawa/ghq/github.com/stoneream/toolbox/codex-play-notify.sh"
+            "command": "NOTIFY_SCRIPT_PATH"
           }
         ]
       }

@@ -43,13 +43,15 @@ if ! command -v jq >/dev/null 2>&1; then
   exit 1
 fi
 
-merged=$(jq --slurpfile src "$SOURCE_PATH" \
+NOTIFY_SCRIPT="${AGENT_NOTIFY_SCRIPT:-$REPO_ROOT/agent-play-notify.sh}"
+
+merged=$(jq --slurpfile src <(sed "s|NOTIFY_SCRIPT_PATH|$NOTIFY_SCRIPT|g" "$SOURCE_PATH") \
   '($src[0].permissions.allow // []) as $new_allow
    | [.permissions.allow[]? | select(startswith("mcp__"))] as $mcp_allow
    | .permissions = $src[0].permissions
    | .permissions.allow = ($new_allow + $mcp_allow | unique)
    | .hooks = $src[0].hooks
-   | .sandbox = $src[0].sandbox' \
+   | (if ($src[0] | has("sandbox")) then .sandbox = $src[0].sandbox else . end)' \
   "$TARGET_PATH")
 
 if [ "$(jq -S . "$TARGET_PATH")" = "$(echo "$merged" | jq -S .)" ]; then

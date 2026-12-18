@@ -43,11 +43,15 @@ if ! command -v jq >/dev/null 2>&1; then
   exit 1
 fi
 
+NOTIFY_SCRIPT="${AGENT_NOTIFY_SCRIPT:-$REPO_ROOT/agent-play-notify.sh}"
+
 merged=$(jq --slurpfile src "$SOURCE_PATH" \
   '.permissions = $src[0].permissions
    | .permissions.allow = [.permissions.allow[] | select(startswith("mcp__") | not)]
    | .hooks = $src[0].hooks' \
   "$TARGET_PATH")
+
+merged=$(echo "$merged" | sed "s|$NOTIFY_SCRIPT|NOTIFY_SCRIPT_PATH|g")
 
 if [ "$(jq -S . "$TARGET_PATH")" = "$(echo "$merged" | jq -S .)" ]; then
   echo "already up to date: $TARGET_PATH"

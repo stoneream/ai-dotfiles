@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "HOME_DIR_PATH/ghq/github.com/stoneream/toolbox/codex-play-notify.sh",
+            "command": "NOTIFY_SCRIPT_PATH",
             "timeout": 10
           }
         ]
