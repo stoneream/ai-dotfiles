@@ -9,10 +9,10 @@ Codex の現在の標準探索先は `~/.agents/skills/` とし、`~/.codex/skil
 
 ```bash
 # リンクの作成・削除内容を確認する
-./scripts/link-skills.sh --dry-run
+mise run skills:check
 
 # リンクを同期する
-./scripts/link-skills.sh
+mise run skills:sync
 ```
 
 ## Claudeの設定
@@ -22,12 +22,12 @@ Codex の現在の標準探索先は `~/.agents/skills/` とし、`~/.codex/skil
 
 ```bash
 # ~/.claude/settings.json → リポジトリへ取り込む (pull)
-./scripts/sync-claude-settings.sh --dry-run
-./scripts/sync-claude-settings.sh
+mise run claude:pull:check
+mise run claude:pull
 
 # リポジトリ → ~/.claude/settings.json へ反映する (push)
-./scripts/apply-claude-settings.sh --dry-run
-./scripts/apply-claude-settings.sh
+mise run claude:push:check
+mise run claude:push
 ```
 
 ## リンク検査
@@ -44,23 +44,18 @@ mise run lint:links
 
 ```bash
 # backup & generate
-./codex-config/generate-config.sh
+mise run codex:gen
 
-# diff (信頼済みプロジェクトをよしなにコピペ)
+# diff (信頼済みプロジェクトをよしなにコピペ -> イマイチなので今後に改善予定)
 diff ./codex-config/backup/config.toml ./codex-config/dist/config.toml
 diff ./codex-config/backup/hooks.json ./codex-config/dist/hooks.json
 
 # apply
-cp ./codex-config/dist/config.toml ~/.codex/config.toml
-cp ./codex-config/dist/hooks.json ~/.codex/hooks.json
+mise run codex:apply
 ```
 
 ## ~/.codex/rules/default.rules
 
 ```bash
-./codex-config/link-rules.sh
+mise run codex:link-rules
 ```
-
-## 関連リポジトリ
-
-- https://github.com/stoneream/toolbox

@@ -8,3 +8,42 @@ lychee = "0.24.2"
 [tasks."lint:links"]
 description = "Check repository links"
 run = "lychee --config lychee.toml ."
+
+[tasks."skills:check"]
+description = "Dry-run skill link sync"
+run = "./scripts/link-skills.sh --dry-run"
+
+[tasks."skills:sync"]
+description = "Sync skill links to ~/.agents/skills/, ~/.codex/skills/, ~/.claude/skills/"
+run = "./scripts/link-skills.sh"
+
+[tasks."claude:pull:check"]
+description = "Dry-run: show what would be pulled from ~/.claude/settings.json into repo"
+run = "./scripts/sync-claude-settings.sh --dry-run"
+
+[tasks."claude:pull"]
+description = "Pull Claude settings from ~/.claude/settings.json into repo"
+run = "./scripts/sync-claude-settings.sh"
+
+[tasks."claude:push:check"]
+description = "Dry-run: show what would be pushed from repo to ~/.claude/settings.json"
+run = "./scripts/apply-claude-settings.sh --dry-run"
+
+[tasks."claude:push"]
+description = "Push Claude settings from repo to ~/.claude/settings.json"
+run = "./scripts/apply-claude-settings.sh"
+
+[tasks."codex:gen"]
+description = "Backup and generate codex config"
+run = "./codex-config/generate-config.sh"
+
+[tasks."codex:apply"]
+description = "Apply generated codex config to ~/.codex/"
+run = """
+cp ./codex-config/dist/config.toml ~/.codex/config.toml
+cp ./codex-config/dist/hooks.json ~/.codex/hooks.json
+"""
+
+[tasks."codex:link-rules"]
+description = "Link codex default rules to ~/.codex/rules/default.rules"
+run = "./codex-config/link-rules.sh"
