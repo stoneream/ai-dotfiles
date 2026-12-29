@@ -17,7 +17,7 @@ mise run skills:sync
 
 ## Claudeの設定
 
-`~/.claude/settings.json` と `.claude/settings.json` の間で `permissions`、`hooks`、`sandbox` を同期する。
+`~/.claude/settings.json` と `.claude/settings.json` の間で `permissions`、`hooks`、`sandbox`、`language` を同期する。
 `permissions.allow` 内の `mcp__*` エントリは環境固有のため、同期時に自動で除外・保持される。
 
 ```bash

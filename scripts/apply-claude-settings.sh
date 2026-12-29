@@ -51,7 +51,8 @@ merged=$(jq --slurpfile src <(sed "s|NOTIFY_SCRIPT_PATH|$NOTIFY_SCRIPT|g" "$SOUR
    | .permissions = $src[0].permissions
    | .permissions.allow = ($new_allow + $mcp_allow | unique)
    | .hooks = $src[0].hooks
-   | (if ($src[0] | has("sandbox")) then .sandbox = $src[0].sandbox else . end)' \
+   | (if ($src[0] | has("sandbox")) then .sandbox = $src[0].sandbox else . end)
+   | (if ($src[0] | has("language")) then .language = $src[0].language else . end)' \
   "$TARGET_PATH")
 
 if [ "$(jq -S . "$TARGET_PATH")" = "$(echo "$merged" | jq -S .)" ]; then
